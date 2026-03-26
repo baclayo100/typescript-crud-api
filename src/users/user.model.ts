@@ -4,6 +4,7 @@ import type { Sequelize } from 'sequelize';
 export interface UserAttributes {
     id: number;
     email: string;
+    isVerified: boolean;
     passwordHash: string;
     title: string;
     firstName: string;
@@ -22,6 +23,7 @@ export class User
 
     public id!: number;
     public email!: string;
+    public isVerified!: boolean;
     public passwordHash!: string;
     public title!: string;
     public firstName!: string;
@@ -43,6 +45,11 @@ export default function (sequelize: Sequelize): typeof User {
                 type: DataTypes.STRING,
                 allowNull: false,
                 unique: true,
+            },
+            isVerified: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false,
+                defaultValue: false,
             },
             passwordHash: {
                 type: DataTypes.STRING,

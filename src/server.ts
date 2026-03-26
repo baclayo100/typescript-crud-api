@@ -3,14 +3,20 @@ import cors from 'cors';
 import { errorHandler } from './_middleware/errorHandler';
 import { initialize } from './_helpers/db';
 import usersController from './users/users.controller';
+import departmentsController from './departments/departments.controller';
+import employeesController from './employees/employees.controller';
+import transfersController from './transfers/transfers.controller';
 
 const app: Application = express();
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: true}));
+app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 app.use('/users', usersController);
+app.use('/departments', departmentsController);
+app.use('/employees', employeesController);
+app.use('/transfers', transfersController);
 
 app.use(errorHandler);
 
